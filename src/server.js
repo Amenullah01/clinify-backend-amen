@@ -12,9 +12,9 @@ app.use(express.json());
 app.use("/api", routes);
 
 // Sync database
-sequelize.sync({ alter: true })
-  .then(() => console.log("✅ Database synced"))
-  .catch(err => console.error("❌ DB Error:", err));
+sequelize.sync({ alter: false })
+  .then(() => console.log("✅ Database synced safely"))
+  .catch(err => console.error("❌ Sync error:", err));
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));

@@ -2,10 +2,9 @@ import { DataTypes } from "sequelize";
 import sequelize from "../config/db.js";
 
 const Patient = sequelize.define("Patient", {
-  age: { type: DataTypes.INTEGER },
-  gender: { type: DataTypes.ENUM("MALE","FEMALE","OTHER") },
-  phone: { type: DataTypes.STRING },
-  address: { type: DataTypes.STRING }
+  userId: { type: DataTypes.INTEGER, allowNull: false },
+  medicalHistory: { type: DataTypes.TEXT }, // Patient-specific
+  allergies: { type: DataTypes.STRING } // Patient-specific
 }, { timestamps: true });
 
 export default Patient;

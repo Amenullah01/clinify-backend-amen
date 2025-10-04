@@ -4,24 +4,88 @@ import Doctor from "./doctor.model.js";
 import Appointment from "./appointment.model.js";
 import HealthRecord from "./healthrecord.model.js";
 
+// User ↔ Patient
+User.hasOne(Patient, {
+  foreignKey: "userId",
+  as: "patient",
+  onDelete: "CASCADE",
+  hooks: true
+});
+Patient.belongsTo(User, {
+  foreignKey: "userId",
+  as: "user"
+});
+
+// User ↔ Doctor
+User.hasOne(Doctor, {
+  foreignKey: "userId",
+  as: "doctor",
+  onDelete: "CASCADE",
+  hooks: true
+});
+Doctor.belongsTo(User, {
+  foreignKey: "userId",
+  as: "user"
+});
+
 // Patient ↔ Appointment
-Patient.hasMany(Appointment, { foreignKey: "patientId" });
-Appointment.belongsTo(Patient, { foreignKey: "patientId" });
+Patient.hasMany(Appointment, {
+  foreignKey: "patientId",
+  onDelete: "CASCADE",
+  hooks: true 
+});
+Appointment.belongsTo(Patient, {
+  foreignKey: "patientId",
+  onDelete: "CASCADE",
+  hooks: true
+});
 
 // Doctor ↔ Appointment
-Doctor.hasMany(Appointment, { foreignKey: "doctorId" });
-Appointment.belongsTo(Doctor, { foreignKey: "doctorId" });
+Doctor.hasMany(Appointment, {
+  foreignKey: "doctorId", 
+  onDelete: "CASCADE", 
+  hooks: true 
+});
+Appointment.belongsTo(Doctor, {
+  foreignKey: "doctorId", 
+  onDelete: "CASCADE", 
+  hooks: true 
+});
 
 // Patient ↔ HealthRecord
-Patient.hasMany(HealthRecord, { foreignKey: "patientId" });
-HealthRecord.belongsTo(Patient, { foreignKey: "patientId" });
+Patient.hasMany(HealthRecord, {
+  foreignKey: "patientId", 
+  onDelete: "CASCADE", 
+  hooks: true 
+});
+HealthRecord.belongsTo(Patient, {
+  foreignKey: "patientId",
+  onDelete: "CASCADE",
+  hooks: true
+});
 
 // Doctor ↔ HealthRecord
-Doctor.hasMany(HealthRecord, { foreignKey: "doctorId" });
-HealthRecord.belongsTo(Doctor, { foreignKey: "doctorId" });
+Doctor.hasMany(HealthRecord, {
+  foreignKey: "doctorId",
+  onDelete: "CASCADE",
+  hooks: true
+});
+HealthRecord.belongsTo(Doctor, {
+  foreignKey: "doctorId",
+  onDelete: "CASCADE",
+  hooks: true
+});
 
-// Appointment ↔ HealthRecord (optional)
-Appointment.hasOne(HealthRecord, { foreignKey: "appointmentId" });
-HealthRecord.belongsTo(Appointment, { foreignKey: "appointmentId" });
+// Appointment ↔ HealthRecord
+Appointment.hasOne(HealthRecord, {
+  foreignKey: "appointmentId",
+  onDelete: "CASCADE",
+  hooks: true
+});
+HealthRecord.belongsTo(Appointment, {
+  foreignKey: "appointmentId",
+  onDelete: "CASCADE",
+  hooks: true
+});
 
 export { User, Patient, Doctor, Appointment, HealthRecord };
