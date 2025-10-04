@@ -1,5 +1,5 @@
 import { DataTypes } from "sequelize";
-import sequelize from "../config/db.js";
+import sequelize from "../../config/db.js";
 
 const Patient = sequelize.define("Patient", {
   userId: { type: DataTypes.INTEGER, allowNull: false },

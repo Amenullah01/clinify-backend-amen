@@ -1,5 +1,5 @@
 import { Doctor, User} from "../models/index.js";
-import sequelize from "../config/db.js";
+import sequelize from "../../config/db.js";
 
 // Helper function to hash password (replace with actual hash logic if needed)
 const hashPassword = (password) => {

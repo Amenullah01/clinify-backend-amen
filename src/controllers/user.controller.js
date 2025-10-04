@@ -1,5 +1,5 @@
 import { User, Patient, Doctor } from "../models/index.js";
-import sequelize from "../config/db.js";
+import sequelize from "../../config/db.js";
 
 // GET all users with their specific data
 export const getUsers = async (req, res) => {
