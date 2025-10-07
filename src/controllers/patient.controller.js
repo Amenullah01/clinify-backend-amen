@@ -7,7 +7,7 @@ const hashPassword = (password) => {
   return password;
 };
 
-// 🟢 CREATE patient + linked user (transactional)
+// CREATE patient + linked user (transactional)
 export const createPatient = async (req, res) => {
   const t = await sequelize.transaction();
   try {
@@ -50,7 +50,7 @@ export const createPatient = async (req, res) => {
   }
 };
 
-// 🔵 GET all patients
+// GET all patients
 export const getPatients = async (req, res) => {
   try {
     const patients = await Patient.findAll({
@@ -62,7 +62,7 @@ export const getPatients = async (req, res) => {
   }
 };
 
-// 🟣 GET patient by ID
+// GET patient by ID
 export const getPatientById = async (req, res) => {
   try {
     const patient = await Patient.findByPk(req.params.id, {
@@ -75,7 +75,7 @@ export const getPatientById = async (req, res) => {
   }
 };
 
-// 🟡 PATCH patient (partial update)
+// PATCH patient (partial update)
 export const patchPatient = async (req, res) => {
   const t = await sequelize.transaction();
   try {

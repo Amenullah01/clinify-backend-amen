@@ -1,5 +1,6 @@
 import { User, Patient, Doctor } from "../models/index.js";
 import sequelize from "../../config/db.js";
+import bcrypt from "bcrypt";
 
 // GET all users with their specific data
 export const getUsers = async (req, res) => {
@@ -37,7 +38,19 @@ export const createUser = async (req, res) => {
   try {
     const { name, email, password, role, age, gender, phone, address, medicalHistory, allergies, specialization, salary } = req.body;
 
-    const user = await User.create({ name, email, password, role, age, gender, phone, address });
+    // Hash the password
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await User.create({ 
+      name, 
+      email, 
+      password: hashedPassword, 
+      role, 
+      age, 
+      gender, 
+      phone, 
+      address 
+    });
 
     let extraData = null;
     if (role === "PATIENT") {
@@ -60,6 +73,11 @@ export const patchUser = async (req, res) => {
     });
     if (!user) return res.status(404).json({ error: "User not found" });
 
+    // Hash password if being updated
+    if (req.body.password) {
+      req.body.password = await bcrypt.hash(req.body.password, 10);
+    }
+
     await user.update(req.body);
 
     if (user.role === "PATIENT" && user.patient) await user.patient.update(req.body);
@@ -80,7 +98,10 @@ export const putUser = async (req, res) => {
     if (!user) return res.status(404).json({ error: "User not found" });
 
     const { name, email, password, role, age, gender, phone, address, medicalHistory, allergies, specialization, salary } = req.body;
-    await user.update({ name, email, password, role, age, gender, phone, address });
+
+    const hashedPassword = password ? await bcrypt.hash(password, 10) : user.password;
+
+    await user.update({ name, email, password: hashedPassword, role, age, gender, phone, address });
 
     if (role === "PATIENT" && user.patient) {
       await user.patient.update({ medicalHistory, allergies });
@@ -94,7 +115,6 @@ export const putUser = async (req, res) => {
   }
 };
 
-// DELETE user + linked record
 // DELETE user + linked record (doctor or patient)
 export const deleteUser = async (req, res) => {
   const t = await sequelize.transaction();
