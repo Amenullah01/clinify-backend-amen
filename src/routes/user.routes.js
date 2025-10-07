@@ -1,18 +1,26 @@
 import { Router } from "express";
-import { createUser, getUsers, getUserById, patchUser, putUser, deleteUser } from "../controllers/user.controller.js";
-import { verifyToken } from "../middlewares/auth.middleware.js";
-import { checkRole } from "../middlewares/auth.middleware.js";
+import {
+  createUser,
+  getUsers,
+  getUserById,
+  patchUser,
+  putUser,
+  deleteUser,
+} from "../controllers/user.controller.js";
+
+import { verifyToken, checkRole } from "../middlewares/auth.middleware.js";
+import { checkUserOwnership } from "../middlewares/ownership.middleware.js";
 
 const router = Router();
 
-// Only Admins can access this route
-router.get("/", verifyToken, checkRole(["DOCTOR"]), getUsers);
+// Admin-only routes
+router.get("/", verifyToken, checkRole(["ADMIN"]), getUsers);
+router.post("/", verifyToken, checkRole(["ADMIN"]), createUser);
+router.delete("/:id", verifyToken, checkRole(["ADMIN"]), deleteUser);
 
-// Other routes can remain public or have different protections
-router.post("/", createUser);
-router.get("/:id", getUserById);
-router.patch("/:id", patchUser);
-router.put("/:id", putUser);
-router.delete("/:id", deleteUser);
+// Routes accessible by user himself or admin
+router.get("/:id", verifyToken, checkUserOwnership, getUserById);
+router.patch("/:id", verifyToken, checkUserOwnership, patchUser);
+router.put("/:id", verifyToken, checkUserOwnership, putUser);
 
 export default router;
