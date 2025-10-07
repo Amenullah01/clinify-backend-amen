@@ -50,7 +50,7 @@ export const getProfile = async (req, res) => {
 
   try {
     const decoded = jwt.verify(token, SECRET_KEY);
-    const user = await User.findByPk(decoded.id, { attributes: ["id", "email"] });
+    const user = await User.findByPk(decoded.id, { attributes: ["id", "email", "role"] });
     res.json({ user });
   } catch {
     res.status(403).json({ message: "Invalid or expired token" });
